@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0.1 0.02 55;
+    --foreground: 0.93 0.02 85;
+    --card: 0.14 0.025 58;
+    --card-foreground: 0.93 0.02 85;
+    --popover: 0.12 0.025 55;
+    --popover-foreground: 0.93 0.02 85;
+    --primary: 0.78 0.14 82;
+    --primary-foreground: 0.1 0.02 55;
+    --secondary: 0.2 0.03 58;
+    --secondary-foreground: 0.9 0.02 85;
+    --muted: 0.22 0.03 58;
+    --muted-foreground: 0.6 0.04 75;
+    --accent: 0.68 0.17 32;
+    --accent-foreground: 0.98 0.01 90;
+    --destructive: 0.55 0.2 20;
+    --destructive-foreground: 0.98 0.01 90;
+    --border: 0.28 0.03 58;
+    --input: 0.22 0.03 58;
+    --ring: 0.78 0.14 82;
+    --radius: 0.5rem;
+    --chart-1: 0.78 0.14 82;
+    --chart-2: 0.68 0.17 32;
+    --chart-3: 0.62 0.15 200;
+    --chart-4: 0.72 0.12 150;
+    --chart-5: 0.65 0.16 280;
+    --sidebar: 0.12 0.025 55;
+    --sidebar-foreground: 0.93 0.02 85;
+    --sidebar-primary: 0.78 0.14 82;
+    --sidebar-primary-foreground: 0.1 0.02 55;
+    --sidebar-accent: 0.22 0.03 58;
+    --sidebar-accent-foreground: 0.93 0.02 85;
+    --sidebar-border: 0.28 0.03 58;
+    --sidebar-ring: 0.78 0.14 82;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer utilities {
+  .staff-lines {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 10px,
+      oklch(0.28 0.03 58 / 0.4) 10px,
+      oklch(0.28 0.03 58 / 0.4) 11px
+    );
+  }
+  .gold-glow {
+    box-shadow: 0 0 40px oklch(0.78 0.14 82 / 0.15), 0 4px 20px oklch(0 0 0 / 0.4);
+  }
+  .card-hover {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 40px oklch(0.78 0.14 82 / 0.12), 0 4px 16px oklch(0 0 0 / 0.5);
+  }
+}
